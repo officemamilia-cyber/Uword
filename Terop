@@ -1,0 +1,23 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&display=swap');
+.ticker-wrap{width:100%;overflow:hidden;position:relative;padding:22px 0;background:#fff}
+.ticker-wrap::before,.ticker-wrap::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.ticker-wrap::before{left:0;background:linear-gradient(to right,#fff,transparent)}
+.ticker-wrap::after{right:0;background:linear-gradient(to left,#fff,transparent)}
+.ticker-inner{display:flex;white-space:nowrap;will-change:transform}
+.ticker-inner span{font-family:'Noto Sans JP',sans-serif;font-weight:900;font-size:clamp(22px,4vw,38px);letter-spacing:.12em;padding:0 80px;flex-shrink:0;background:linear-gradient(90deg,#f9a8d4,#c084fc,#818cf8,#38bdf8,#34d399,#fbbf24,#f9a8d4);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite}
+@keyframes shimmer{to{background-position:300% center}}
+</style>
+
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span>AIだけじゃ不安…オリジナルを大事にしたい</span>
+  </div>
+</div>
+
+<script>
+const ticker=document.getElementById('ticker');let pos=0;
+function fill(){const w=ticker.firstChild.getBoundingClientRect().width,n=Math.ceil(innerWidth*2/w)+2,s=ticker.firstChild;ticker.innerHTML='';for(let i=0;i<n;i++)ticker.appendChild(s.cloneNode(true))}
+fill();onresize=()=>{fill();pos=0};
+(function loop(){pos-=2;const w=ticker.firstChild.getBoundingClientRect().width;if(-pos>=w)pos+=w;ticker.style.transform=`translateX(${pos}px)`;requestAnimationFrame(loop)})();
+</script>
